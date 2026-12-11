@@ -1,0 +1,8 @@
+sequenceDiagram
+ participant ESP as ESP32
+ participant MQTT as MQTT Broker (optional extension)
+ participant UI as Node-RED / Grafana bridge
+ ESP->>MQTT: Publish sensor JSON
+ MQTT-->>UI: Deliver telemetry topic
+ UI-->>ESP: Optional configuration command
+ ESP->>ESP: Validate config and retain safe sensor mode

@@ -1,0 +1,6 @@
+flowchart LR
+ MQ[MQ135 trend sensor] --> ESP[ESP32]
+ PM[PMS5003 PM sensor] --> ESP
+ BME[BME280 environmental sensor] --> ESP
+ ESP --> Serial[Serial monitor]
+ ESP --> MQTT[Optional MQTT] --> Dashboard[Grafana / Node-RED]

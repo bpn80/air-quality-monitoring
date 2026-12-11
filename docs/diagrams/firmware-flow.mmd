@@ -1,0 +1,11 @@
+flowchart TD
+ A([Boot]) --> B[Init I2C, UART, ADC]
+ B --> C[Read MQ135 ADC]
+ C --> D[Read BME280]
+ D --> E[Read / parse PM UART frame]
+ E --> F{Frame checksum valid?}
+ F -- Yes --> G[Record PM values]
+ F -- No --> H[Mark PM data unavailable]
+ G --> I[Timestamp and print telemetry]
+ H --> I
+ I --> C

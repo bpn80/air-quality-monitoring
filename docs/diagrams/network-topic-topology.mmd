@@ -1,0 +1,4 @@
+flowchart TD
+ ESP[ESP32 air node] -->|air/node1/telemetry| Broker[MQTT broker - optional]
+ UI[Dashboard / Node-RED] <-->|subscribe| Broker
+ Broker --> Store[Time-series storage extension]

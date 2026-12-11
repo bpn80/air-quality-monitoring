@@ -1,0 +1,9 @@
+flowchart TD
+ MQ135 --> ADC[ADC sample]
+ PMS5003 --> UART[UART frame]
+ BME280 --> I2C[I2C sample]
+ ADC --> Validate[Validate and timestamp]
+ UART --> Validate
+ I2C --> Validate
+ Validate --> Store[CSV / MQTT / time-series DB]
+ Store --> Plot[Dashboard trends]
